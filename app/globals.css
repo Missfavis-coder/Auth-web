@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('/assets/fonts/Recoleta-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  font-family: "Avenir";
+}
+
+@layer base {
+  :root {
+    --background: #FFFFFF;
+    --foreground: #0A0A0A;
+    --card: #FFFFFF;
+    --card-foreground: #0A0A0A;
+    --popover: #FFFFFF;
+    --popover-foreground: #0A0A0A;
+    /* Tekcify brand colors */
+    --primary: 267 69% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 252 73% 15%;
+    --secondary-foreground: 270 100% 97%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 270 100% 97%;
+    --accent-foreground: 267 69% 53%;
+    --tertiary: 334 86% 56%;
+    --tertiary-foreground: 0 0% 100%;
+    --destructive: #EF4444;
+    --destructive-foreground: #FAFAFA;
+    --border: #E5E5E5;
+    --input: #E5E5E5;
+    --ring: #8437D5;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: #0A0A0A;
+    --foreground: #FAFAFA;
+    --card: #0A0A0A;
+    --card-foreground: #FAFAFA;
+    --popover: #0A0A0A;
+    --popover-foreground: #FAFAFA;
+    --primary: 267 69% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 252 73% 15%;
+    --secondary-foreground: 270 100% 97%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 248 39% 20%;
+    --accent-foreground: 270 100% 97%;
+    --tertiary: 334 86% 56%;
+    --tertiary-foreground: 0 0% 100%;
+    --destructive: #7F1D1D;
+    --destructive-foreground: #FAFAFA;
+    --border: #262626;
+    --input: #262626;
+    --ring: #8437D5;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  html {
+    overscroll-behavior: none;
+    height: 100%;
+    overflow-x: hidden;
+  }
+  
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  input, select, textarea {
+    @apply w-full px-4 py-2 rounded-lg border border-input bg-white text-foreground placeholder-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20;
+  }
+}
