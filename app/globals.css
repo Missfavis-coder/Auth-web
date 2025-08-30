@@ -1,96 +1,93 @@
+@import url("https://fonts.cdnfonts.com/css/satoshi");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Recoleta';
-  src: url('/assets/fonts/Recoleta-Regular.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
-* {
-  font-family: "Avenir";
-}
-
-@layer base {
+@media (prefers-color-scheme: dark) {
   :root {
-    --background: #FFFFFF;
-    --foreground: #0A0A0A;
-    --card: #FFFFFF;
-    --card-foreground: #0A0A0A;
-    --popover: #FFFFFF;
-    --popover-foreground: #0A0A0A;
-    /* Tekcify brand colors */
-    --primary: 267 69% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 252 73% 15%;
-    --secondary-foreground: 270 100% 97%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 270 100% 97%;
-    --accent-foreground: 267 69% 53%;
-    --tertiary: 334 86% 56%;
-    --tertiary-foreground: 0 0% 100%;
-    --destructive: #EF4444;
-    --destructive-foreground: #FAFAFA;
-    --border: #E5E5E5;
-    --input: #E5E5E5;
-    --ring: #8437D5;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: #0A0A0A;
-    --foreground: #FAFAFA;
-    --card: #0A0A0A;
-    --card-foreground: #FAFAFA;
-    --popover: #0A0A0A;
-    --popover-foreground: #FAFAFA;
-    --primary: 267 69% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 252 73% 15%;
-    --secondary-foreground: 270 100% 97%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 248 39% 20%;
-    --accent-foreground: 270 100% 97%;
-    --tertiary: 334 86% 56%;
-    --tertiary-foreground: 0 0% 100%;
-    --destructive: #7F1D1D;
-    --destructive-foreground: #FAFAFA;
-    --border: #262626;
-    --input: #262626;
-    --ring: #8437D5;
+    --background: #0a0a0a;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+body {
+  background-color: var(--background);
+  font-family: "Satoshi", sans-serif;
+  overscroll-behavior: none;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+#nprogress .bar {
+  background: #f12f7c !important;
+  height: 4px !important;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
   }
-  body {
-    @apply bg-background text-foreground antialiased;
-    scroll-behavior: smooth;
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  
-  html {
-    overscroll-behavior: none;
-    height: 100%;
-    overflow-x: hidden;
-  }
-  
-  body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
+  100% {
+    transform: translateX(-100%);
   }
 }
 
-@layer components {
-  input, select, textarea {
-    @apply w-full px-4 py-2 rounded-lg border border-input bg-white text-foreground placeholder-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20;
+@keyframes marquee2 {
+  0% {
+    transform: translateX(100%);
   }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee2 {
+  animation: marquee2 25s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee2:hover {
+  animation-play-state: paused;
+}
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 30s linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
