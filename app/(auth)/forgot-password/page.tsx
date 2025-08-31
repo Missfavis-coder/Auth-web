@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Mail, ArrowLeft } from "lucide-react";
-import { ImageSlider } from "@/components/auth/image-slider";
 import { useRouter } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
@@ -11,14 +10,11 @@ import { Button } from "@/components/ui/button";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
-const images = [
-  { src: "/assets/images/auth/digital-girl.webp", alt: "Digital Girl" },
-];
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const { toastE, toastS, toastI } = toaster;
+  const { toastE, toastS } = toaster;
   const [isLoading, setIsLoading] = useState(false);
 
   function handleOnChange(e: InputChangeEvent) {
@@ -78,6 +74,7 @@ export default function ForgotPasswordPage() {
                 onChange={handleOnChange}
                 placeholder="Enter your email address"
                 className="h-12 pl-12 pr-4 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                autoComplete="off"
                 required
               />
               <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -85,7 +82,7 @@ export default function ForgotPasswordPage() {
 
             <Button
               type="submit"
-              className="w-full h-12 bg-primary text-white font-semibold rounded-full   transition-all duration-200 transform    "
+              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -110,9 +107,15 @@ export default function ForgotPasswordPage() {
         </div>
       </div>
 
-      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 relative">
-        <ImageSlider images={images} />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 p-4 pr-6">
+        <div 
+          className="h-full w-full rounded-2xl bg-cover bg-center bg-no-repeat relative overflow-hidden"
+          style={{
+            backgroundImage: 'url("/assets/images/auth/auth-bg.png")'
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-purple-900/10" />
+        </div>
       </div>
     </div>
   );

@@ -132,7 +132,7 @@ export default function SigninPage() {
         <div 
           className="h-full w-full rounded-2xl bg-cover bg-center bg-no-repeat relative overflow-hidden"
           style={{
-            backgroundImage: 'url("/assets/images/auth/auth-bg.jpg")'
+            backgroundImage: 'url("/assets/images/auth/auth-bg.png")'
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-purple-900/10" />

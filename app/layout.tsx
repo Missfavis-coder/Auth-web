@@ -2,12 +2,12 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { Viewport } from "next";
 import NextTopLoader from "nextjs-toploader";
-import { Inter } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { defaultMetadata as metadata, viewport as defaultViewport } from "@/lib/metadata";
 import { AppQueryProvider } from "@/components/providers/query-client-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
 
-const inter = Inter({ subsets: ["latin"] });
+const instrumentSans = Instrument_Sans({ subsets: ["latin"] });
 
 export const viewport: Viewport = defaultViewport as Viewport;
 export { metadata };
@@ -24,7 +24,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/favicon.ico" />
       </head>
-      <body className={inter.className}>
+      <body className={instrumentSans.className}>
         <AppQueryProvider>
           <MotionProvider>
           <NextTopLoader

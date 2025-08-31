@@ -2,7 +2,6 @@
 import { useState, useEffect, Suspense } from "react";
 import { Input } from "@/components/ui/input";
 import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
-import { ImageSlider } from "@/components/auth/image-slider";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
@@ -10,9 +9,6 @@ import { Button } from "@/components/ui/button";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
-const images = [
-  { src: "/assets/images/auth/digital-girl.webp", alt: "Digital Girl" },
-];
 
 function ResetPasswordContent() {
   const router = useRouter();
@@ -119,7 +115,7 @@ function ResetPasswordContent() {
           </div>
 
           {/* Reset Password Form */}
-          <form onSubmit={handleSubmit} className="space-y-6 mb-8">
+          <form onSubmit={handleSubmit} className="space-y-6 mb-8" autoComplete="off">
             <div className="space-y-4">
               <div className="relative group">
                 <Input
@@ -129,6 +125,7 @@ function ResetPasswordContent() {
                   onChange={handleOnChange}
                   placeholder="Enter new password"
                   className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="new-password"
                   required
                 />
                 <Lock className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -149,6 +146,7 @@ function ResetPasswordContent() {
                   onChange={handleOnChange}
                   placeholder="Confirm new password"
                   className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="new-password"
                   required
                 />
                 <Lock className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -174,7 +172,7 @@ function ResetPasswordContent() {
 
             <Button
               type="submit"
-              className="w-full h-12 bg-primary text-white font-semibold rounded-full   transition-all duration-200 transform    "
+              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -199,10 +197,16 @@ function ResetPasswordContent() {
         </div>
       </div>
 
-      {/* Right Side - Image Slider */}
-      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 relative">
-        <ImageSlider images={images} />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
+      {/* Right Side - Background Image */}
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 p-4 pr-6">
+        <div 
+          className="h-full w-full rounded-2xl bg-cover bg-center bg-no-repeat relative overflow-hidden"
+          style={{
+            backgroundImage: 'url("/assets/images/auth/auth-bg.png")'
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-purple-900/10" />
+        </div>
       </div>
     </div>
   );
