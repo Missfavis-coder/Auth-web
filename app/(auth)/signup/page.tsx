@@ -3,31 +3,27 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
-import { ImageSlider } from "@/components/auth/image-slider";
 import { useRouter } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { signupContentData } from "../constants";
 import Separator from "@/components/auth/separator";
 import OAuthButtons from "@/components/auth/oauth-buttons";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
-const images = [
-  { src: "/assets/images/auth/digital-girl.webp", alt: "Digital Girl" },
-];
 
 export default function SignupPage() {
   const router = useRouter();
   const [payload, setPayload] = useState({
-    // name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
 
-  const { toastE, toastS, toastI } = toaster;
+  const { toastE, toastS } = toaster;
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -45,19 +41,36 @@ export default function SignupPage() {
     setIsLoading(true);
 
     try {
-      // Validate passwords match
+      if (!payload.firstName.trim()) {
+        toastE("First name is required!");
+        return;
+      }
+
+      if (!payload.lastName.trim()) {
+        toastE("Last name is required!");
+        return;
+      }
+
+      if (payload.firstName.trim().length < 2) {
+        toastE("First name must be at least 2 characters long!");
+        return;
+      }
+
+      if (payload.lastName.trim().length < 2) {
+        toastE("Last name must be at least 2 characters long!");
+        return;
+      }
+
       if (payload.password !== payload.confirmPassword) {
         toastE("Passwords do not match!");
         return;
       }
 
-      // Validate password strength
       if (payload.password.length < 8) {
         toastE("Password must be at least 8 characters long!");
         return;
       }
 
-      // Simulated signup success
       toastS("Account created successfully!");
       router.replace("/signin");
     } catch (err: any) {
@@ -67,10 +80,6 @@ export default function SignupPage() {
     }
   };
 
-  const handleOAuthSignUp = (provider: string) => {
-    toastI(`Signing up with ${provider}...`);
-    // Add OAuth implementation here
-  };
 
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
@@ -78,27 +87,45 @@ export default function SignupPage() {
         <div className="w-full max-w-md">
           {/* Header */}
           <div className="mb-10">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
-            <p className="text-gray-600">Join us today! Create your account to get started with our platform.</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Get Started</h1>
+            <p className="text-gray-600">Create your account to access all connected services.</p>
           </div>
 
           {/* Sign Up Form */}
-          <form onSubmit={handleSubmit} className="space-y-6 mb-8">
+          <form onSubmit={handleSubmit} className="space-y-6 mb-8" autoComplete="off">
             <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="relative group">
+                  <Input
+                    type="text"
+                    name="firstName"
+                    value={payload.firstName}
+                    onChange={handleOnChange}
+                    placeholder="First name"
+                    className="h-12 pl-12 pr-4 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                    maxLength={30}
+                    autoComplete="off"
+                    required
+                  />
+                  <User className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
+                </div>
                 
-              {/* <div className="relative group">
-                <Input
-                  type="text"
-                  name="name"
-                  value={payload.name}
-                  onChange={handleOnChange}
-                  placeholder="Enter your full name"
-                  className="h-12 pl-12 pr-4 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
-                  required
-                />
-                <User className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
-              </div> */}
-
+                <div className="relative group">
+                  <Input
+                    type="text"
+                    name="lastName"
+                    value={payload.lastName}
+                    onChange={handleOnChange}
+                    placeholder="Last name"
+                    className="h-12 pl-12 pr-4 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                    maxLength={30}
+                    autoComplete="off"
+                    required
+                  />
+                  <User className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
+                </div>
+              </div>
+                
               <div className="relative group">
                 <Input
                   type="email"
@@ -106,7 +133,8 @@ export default function SignupPage() {
                   value={payload.email}
                   onChange={handleOnChange}
                   placeholder="Enter your email"
-                  className="h-12 pl-12 pr-4 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-4 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="off"
                   required
                 />
                 <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -119,7 +147,8 @@ export default function SignupPage() {
                   value={payload.password}
                   onChange={handleOnChange}
                   placeholder="Create a password"
-                  className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-12 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="new-password"
                   required
                 />
                 <Lock className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -139,7 +168,8 @@ export default function SignupPage() {
                   value={payload.confirmPassword}
                   onChange={handleOnChange}
                   placeholder="Confirm your password"
-                  className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-12 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="new-password"
                   required
                 />
                 <Lock className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
@@ -169,7 +199,7 @@ export default function SignupPage() {
 
             <Button
               type="submit"
-              className="w-full h-12 bg-primary text-white font-semibold rounded-full   transition-all duration-200 transform    "
+              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -183,13 +213,10 @@ export default function SignupPage() {
             </Button>
           </form>
 
-          {/* Separator */}
           <Separator />
-
-          {/* OAuth Buttons */}
           <OAuthButtons />
 
-          <div className="mt-8 text-center">
+          <div className="mt-4 text-center">
             <p className="text-gray-600">
               Already have an account?{" "}
               <Link href="/signin" className="text-primary hover:text-primary/80 font-semibold transition-colors">
@@ -200,10 +227,15 @@ export default function SignupPage() {
         </div>
       </div>
 
-      {/* Right Side - Image Slider */}
-      <div className="hidden lg:block lg:w-3/5 xl:w-2/5 relative">
-        <ImageSlider images={images} contentData={signupContentData} />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 p-4 pr-6">
+        <div 
+          className="h-full w-full rounded-2xl bg-cover bg-center bg-no-repeat relative overflow-hidden"
+          style={{
+            backgroundImage: 'url("/assets/images/auth/auth-bg.jpg")'
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-purple-900/10" />
+        </div>
       </div>
     </div>
   );

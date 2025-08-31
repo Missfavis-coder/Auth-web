@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { forgotPasswordContentData } from "../constants";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -31,17 +30,14 @@ export default function ForgotPasswordPage() {
     setIsLoading(true);
 
     try {
-      // Validate email format
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
         toastE("Please enter a valid email address!");
         return;
       }
 
-      // Simulated password reset email sent
       toastS("Password reset link sent to your email!");
       
-      // Redirect to confirmation page or back to signin
       setTimeout(() => {
         router.replace("/signin");
       }, 2000);
@@ -56,7 +52,6 @@ export default function ForgotPasswordPage() {
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
       <div className="w-full lg:w-2/5 xl:w-2/3 flex items-center justify-center p-6 lg:p-8">
         <div className="w-full max-w-md">
-          {/* Back Button */}
           <Link 
             href="/signin" 
             className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8 transition-colors"
@@ -115,9 +110,8 @@ export default function ForgotPasswordPage() {
         </div>
       </div>
 
-      {/* Right Side - Image Slider */}
-      <div className="hidden lg:block lg:w-3/5 xl:w-2/5 relative">
-        <ImageSlider images={images} contentData={forgotPasswordContentData} />
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 relative">
+        <ImageSlider images={images} />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
       </div>
     </div>

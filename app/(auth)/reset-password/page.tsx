@@ -7,7 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { resetPasswordContentData } from "../constants";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -201,8 +200,8 @@ function ResetPasswordContent() {
       </div>
 
       {/* Right Side - Image Slider */}
-      <div className="hidden lg:block lg:w-3/5 xl:w-2/5 relative">
-        <ImageSlider images={images} contentData={resetPasswordContentData} />
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 relative">
+        <ImageSlider images={images} />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
       </div>
     </div>

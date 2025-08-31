@@ -60,6 +60,7 @@ const config: Config = {
         "on-primary": "#ffffff",
         textfield: "#f5f5f5",
         "field-text": "#9ca3af",
+        "border-input": "#e5e7eb",
       },
       animation: {
         "gradient-x": "gradient-x 15s ease infinite",

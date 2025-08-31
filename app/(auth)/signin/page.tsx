@@ -3,20 +3,15 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Mail, Lock, Github, Twitter } from "lucide-react";
-import { ImageSlider } from "@/components/auth/image-slider";
 import { useRouter } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { signinContentData } from "../constants";
 import Separator from "@/components/auth/separator";
 import OAuthButtons from "@/components/auth/oauth-buttons";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
-const images = [
-  { src: "/assets/images/auth/digital-girl.webp", alt: "Digital Girl" },
-];
 
 export default function SigninPage() {
   const router = useRouter();
@@ -25,7 +20,7 @@ export default function SigninPage() {
     password: "",
   });
 
-  const { toastE, toastS, toastI } = toaster;
+  const { toastE, toastS } = toaster;
   const [isLoading, setIsLoading] = useState(false);
 
   function handleOnChange(e: InputChangeEvent) {
@@ -41,8 +36,6 @@ export default function SigninPage() {
     setIsLoading(true);
 
     try {
-      //TODO : Add sign in logic
-      // Simulated login success
       toastS("Sign in successful!");
       router.replace("/home");
     } catch (err: any) {
@@ -52,10 +45,6 @@ export default function SigninPage() {
     }
   };
 
-  const handleOAuthSignIn = (provider: string) => {
-    toastI(`Signing in with ${provider}...`);
-    // Add OAuth implementation here
-  };
 
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
@@ -64,14 +53,13 @@ export default function SigninPage() {
       <div className="w-full lg:w-2/5 xl:w-2/3 flex items-center justify-center p-6 lg:p-8">
         <div className="w-full max-w-md">
           {/* Header */}
-          <div className=" mb-10">
-          
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Sign In</h1>
-            <p className="text-gray-600">Welcome back! Please sign in to your account to continue.</p>
+          <div className=" mb-6">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
+            <p className="text-gray-600">Sign in to access your account and connected services.</p>
           </div>
 
                {/* Sign In Form */}
-          <form onSubmit={handleSubmit} className="space-y-6 mb-8">
+          <form onSubmit={handleSubmit} className="space-y-6 mb-6" autoComplete="off">
             <div className="space-y-4">
               <div className="relative group">
                 <Input
@@ -80,7 +68,8 @@ export default function SigninPage() {
                   value={payload.email}
                   onChange={handleOnChange}
                   placeholder="Enter your email"
-                  className="h-12 pl-12 pr-4 caret-primary border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-4 caret-primary rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="off"
                 />
                 <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
               </div>
@@ -92,7 +81,8 @@ export default function SigninPage() {
                   value={payload.password}
                   onChange={handleOnChange}
                   placeholder="Enter your password"
-                  className="h-12 pl-12 pr-4 border-1 caret-primary border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-4 caret-primary  rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  autoComplete="current-password"
                 />
                 <Lock className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
               </div>
@@ -100,17 +90,17 @@ export default function SigninPage() {
 
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center space-x-2 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4 text-primary border-primary rounded focus:ring-primary" />
+                <input type="checkbox" className="w-4 h-4 text-primary border-primary rounded focus:ring-primary" autoComplete="off" />
                 <span className="text-gray-600">Remember me</span>
               </label>
-              <Link href="/forgot-password" className="text-blue-600 hover:text-blue-700 font-medium">
+              <Link href="/forgot-password" className="text-primary-500 hover:text-secondary font-medium">
                 Forgot password?
               </Link>
             </div>
 
             <Button
               type="submit"
-              className="w-full h-12 bg-primary text-white font-semibold rounded-full   transition-all duration-200 transform"
+              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -124,14 +114,10 @@ export default function SigninPage() {
             </Button>
           </form>
 
-
-          {/* Separator */}
         <Separator/>
 
-          {/* OAuth Buttons */}
         <OAuthButtons/>
-
-          <div className="mt-8 text-center">
+          <div className="mt-4 text-center">
             <p className="text-gray-600">
               Don't have an account?{" "}
               <Link href="/signup" className="text-primary hover:text-primary/80 font-semibold transition-colors">
@@ -142,10 +128,15 @@ export default function SigninPage() {
         </div>
       </div>
 
-      {/* Left Side - Image Slider */}
-      <div className="hidden lg:block lg:w-3/5 xl:w-2/5 relative">
-        <ImageSlider images={images} contentData={signinContentData} />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-white/10" />
+      <div className="hidden lg:block lg:w-3/5 xl:w-3/5 p-4 pr-6">
+        <div 
+          className="h-full w-full rounded-2xl bg-cover bg-center bg-no-repeat relative overflow-hidden"
+          style={{
+            backgroundImage: 'url("/assets/images/auth/auth-bg.jpg")'
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-purple-900/10" />
+        </div>
       </div>
     </div>
   );
