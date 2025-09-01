@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Separator from "@/components/auth/separator";
 import OAuthButtons from "@/components/auth/oauth-buttons";
+import Image from "next/image";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -52,6 +53,17 @@ export default function SigninPage() {
       
       <div className="w-full lg:w-2/5 xl:w-2/3 flex items-center justify-center p-6 lg:p-8">
         <div className="w-full max-w-md">
+          {/* Logo */}
+          <div className="mb-8">
+            <Image 
+              src="/assets/images/auth/logo.svg" 
+              alt="Logo" 
+              width={80} 
+              height={28}
+              className="w-20 h-7"
+            />
+          </div>
+
           {/* Header */}
           <div className=" mb-6">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
@@ -100,7 +112,7 @@ export default function SigninPage() {
 
             <Button
               type="submit"
-              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full h-12 bg-gradient-to-r from-[#38156b] to-[#6126b2] hover:opacity-90 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (

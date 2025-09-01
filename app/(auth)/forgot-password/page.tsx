@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -48,6 +49,17 @@ export default function ForgotPasswordPage() {
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
       <div className="w-full lg:w-2/5 xl:w-2/3 flex items-center justify-center p-6 lg:p-8">
         <div className="w-full max-w-md">
+          {/* Logo */}
+          <div className="mb-8">
+            <Image 
+              src="/assets/images/auth/logo.svg" 
+              alt="Logo" 
+              width={80} 
+              height={28}
+              className="w-20 h-7"
+            />
+          </div>
+
           <Link 
             href="/signin" 
             className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-8 transition-colors"
@@ -82,7 +94,7 @@ export default function ForgotPasswordPage() {
 
             <Button
               type="submit"
-              className="w-full h-12 bg-gradient-to-r from-primary-800 to-primary-700 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+              className="w-full h-12 bg-gradient-to-r from-[#38156b] to-[#6126b2] hover:opacity-90 text-white font-semibold rounded-full transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               disabled={isLoading}
             >
               {isLoading ? (
