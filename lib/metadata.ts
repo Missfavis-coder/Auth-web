@@ -57,15 +57,22 @@ export const viewport = {
 };
 
 export const pageMetadata = {
-  home: {
-    title: 'Home - Tekcify',
-    description: 'Tekcify PMD home.',
+  signin: {
+    title: 'Sign In - Tekcify',
+    description: 'Sign in to your Tekcify account to access your dashboard and connected services.',
   },
-  about: {
-    title: 'About - Tekcify',
-    description: 'Learn more about Tekcify.',
+  signup: {
+    title: 'Create Account - Tekcify',
+    description: 'Join Tekcify to start managing your products with our modern dashboard and tools.',
   },
- 
+  forgotPassword: {
+    title: 'Reset Password - Tekcify',
+    description: 'Reset your Tekcify account password. Enter your email to receive a reset link.',
+  },
+  resetPassword: {
+    title: 'Set New Password - Tekcify',
+    description: 'Create a new password for your Tekcify account. Make it strong and secure.',
+  },
   privacy: {
     title: 'Privacy Policy - Tekcify',
     description: 'Learn how Tekcify protects your privacy and manages data.',

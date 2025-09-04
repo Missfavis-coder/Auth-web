@@ -1,8 +1,8 @@
 {
-  "name": "tekcify-pmd",
+  "name": "tekcify-auth",
   "version": "0.1.0",
   "private": true,
-  "description": "Tekcify PMD - Product Management Dashboard built with Next.js",
+  "description": "Tekcify Auth - Authentication Web for Tekcify",
   "author": "Tekcify",
   "scripts": {
     "dev": "next dev --port 4002 --turbopack",
