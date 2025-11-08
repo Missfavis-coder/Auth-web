@@ -7,6 +7,8 @@ import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { apiClient } from "@/lib/api";
+import { validatePassword } from "@/lib/constant/constants";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -24,12 +26,13 @@ function ResetPasswordContent() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [token, setToken] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const resetToken = searchParams.get('token');
     if (!resetToken) {
       toastE("Invalid or missing reset token!");
-      router.replace("/signin");
+      router.push("/forgot-password")
       return;
     }
     setToken(resetToken);
@@ -48,6 +51,13 @@ function ResetPasswordContent() {
     setIsLoading(true);
 
     try {
+      const validateError = validatePassword(payload.password);
+      if(validateError){
+        setError(validateError)
+        return
+      }
+      setError(null)
+      
       // Validate passwords match
       if (payload.password !== payload.confirmPassword) {
         toastE("Passwords do not match!");
@@ -63,19 +73,30 @@ function ResetPasswordContent() {
       // Validate token exists
       if (!token) {
         toastE("Invalid reset token!");
+        router.replace("/forgot-password")
         return;
       }
 
-      // Simulated password reset success
-      toastS("Password reset successfully!");
+      const res = await apiClient.post("/auth/reset-password", {
+        token,
+        password: payload.password,
+      });
+     
+      toastS("Password reset successful! Please login")
       
       // Redirect to signin after successful reset
       setTimeout(() => {
         router.replace("/signin");
       }, 2000);
-    } catch (err: any) {
-      toastE(err.message || "An error occurred while resetting password.");
-    } finally {
+
+    } 
+    
+    catch (err: any) {
+      toastE(err.data?.message || "Invalid or expired reset token.");
+      router.replace("/forgot-password")
+    }
+
+     finally {
       setIsLoading(false);
     }
   };
@@ -129,6 +150,7 @@ function ResetPasswordContent() {
           {/* Reset Password Form */}
           <form onSubmit={handleSubmit} className="space-y-6 mb-8" autoComplete="off">
             <div className="space-y-4">
+              <div>
               <div className="relative group">
                 <Input
                   type={showPassword ? "text" : "password"}
@@ -136,7 +158,7 @@ function ResetPasswordContent() {
                   value={payload.password}
                   onChange={handleOnChange}
                   placeholder="Enter new password"
-                  className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-12 border border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
                   autoComplete="new-password"
                   required
                 />
@@ -148,6 +170,9 @@ function ResetPasswordContent() {
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
+                
+              </div>
+                 {error && (<p className="text-sm text-red-600">{error}</p>)}
               </div>
 
               <div className="relative group">
@@ -157,7 +182,7 @@ function ResetPasswordContent() {
                   value={payload.confirmPassword}
                   onChange={handleOnChange}
                   placeholder="Confirm new password"
-                  className="h-12 pl-12 pr-12 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="h-12 pl-12 pr-12 border border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
                   autoComplete="new-password"
                   required
                 />

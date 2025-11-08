@@ -7,4 +7,6 @@ export const metadata: Metadata = {
   description: pageMetadata.forgotPassword.description,
 };
 
-export default ForgotPasswordPageClient;
+export default function ForgotPasswordPage() {
+  return <ForgotPasswordPageClient />;
+}

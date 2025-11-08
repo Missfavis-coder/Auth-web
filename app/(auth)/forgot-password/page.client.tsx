@@ -8,6 +8,7 @@ import { toaster } from "@/lib/toaster";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { apiClient } from "@/lib/api";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -32,18 +33,24 @@ export default function ForgotPasswordPage() {
         toastE("Please enter a valid email address!");
         return;
       }
-
-      toastS("Password reset link sent to your email!");
       
-      setTimeout(() => {
-        router.replace("/signin");
-      }, 2000);
+      const res = await apiClient.post("/auth/forgot-password", {email})
+      toastS("Password reset link sent to your email!");
+
     } catch (err: any) {
-      toastE(err.message || "An error occurred while sending reset email.");
+
+      if(err.res?.data?.message === "User not found"){
+        toastE("We couldn't find an account with that email.")
+      }
+      else{
+        toastE(err.message)
+      }
     } finally {
       setIsLoading(false);
     }
   };
+
+  
 
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
@@ -67,7 +74,7 @@ export default function ForgotPasswordPage() {
             <ArrowLeft className="w-4 h-4" />
             Back to Sign In
           </Link>
-
+          
           {/* Header */}
           <div className="mb-10">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Reset Password</h1>
@@ -85,9 +92,9 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={handleOnChange}
                 placeholder="Enter your email address"
-                className="h-12 pl-12 pr-4 border-1 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                className="h-12 pl-12 pr-4 border-gray-200 rounded-xl focus:border-primary focus:ring-0 transition-all duration-200 bg-white/50 backdrop-blur-sm"
                 autoComplete="off"
-                required
+                
               />
               <Mail className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors" />
             </div>

@@ -73,6 +73,14 @@ export const pageMetadata = {
     title: 'Set New Password - Tekcify',
     description: 'Create a new password for your Tekcify account. Make it strong and secure.',
   },
+  verifyEmail: {
+    title: 'Verify Email - Tekcify',
+    description: 'Check your inbox to verify your email.',
+  },
+  confirmEmail: {
+    title: 'Confirm Email - Tekcify',
+    description: 'Check your inbox to verify your email.',
+  },
   privacy: {
     title: 'Privacy Policy - Tekcify',
     description: 'Learn how Tekcify protects your privacy and manages data.',

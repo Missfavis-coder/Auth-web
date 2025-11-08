@@ -7,6 +7,7 @@ import { defaultMetadata as metadata, viewport as defaultViewport } from "@/lib/
 import { AppQueryProvider } from "@/components/providers/query-client-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
 
+
 const instrumentSans = Instrument_Sans({ subsets: ["latin"] });
 
 export const viewport: Viewport = defaultViewport as Viewport;

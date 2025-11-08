@@ -7,4 +7,6 @@ export const metadata: Metadata = {
   description: pageMetadata.resetPassword.description,
 };
 
-export default ResetPasswordPageClient;
+export default function ResetPasswordPage() {
+  return <ResetPasswordPageClient />;
+}

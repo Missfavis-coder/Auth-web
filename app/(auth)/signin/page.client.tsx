@@ -10,10 +10,19 @@ import { Button } from "@/components/ui/button";
 import Separator from "@/components/auth/separator";
 import OAuthButtons from "@/components/auth/oauth-buttons";
 import Image from "next/image";
+import { apiClient } from "@/lib/api";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
-
+interface SignInResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: {
+    id: string;
+    email: string;
+  };
+  message: string
+}
 export default function SigninPage() {
   const router = useRouter();
   const [payload, setPayload] = useState({
@@ -23,6 +32,7 @@ export default function SigninPage() {
 
   const { toastE, toastS } = toaster;
   const [isLoading, setIsLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   function handleOnChange(e: InputChangeEvent) {
     const { name, value } = e.target;
@@ -34,14 +44,34 @@ export default function SigninPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-
+    
     try {
-      toastS("Sign in successful!");
+      setIsLoading(true);
+
+      const res = await apiClient.post<SignInResponse>("/auth/login", {
+        email: payload.email.trim(),
+        password: payload.password,
+        rememberMe
+      });
+
+      localStorage.setItem("accessToken", res.accessToken)
+      localStorage.setItem("refreshToken", res.refreshToken)
+
+      toastS(res.message ||  "Sign in successfully!");
       router.replace("/home");
+      
     } catch (err: any) {
-      toastE(err.message || "An error occurred during sign in.");
-    } finally {
+
+      const msg = err.response?.data?.message || err.message || "Check your internet connection and try again later.";
+      
+      if (msg === "Email not verified") {
+        toastE("Please verify your email before logging in. Check your inbox.");
+        router.replace("/verify-email")
+      } else {
+        toastE(msg);
+      }
+
+    }finally {
       setIsLoading(false);
     }
   };
@@ -102,7 +132,11 @@ export default function SigninPage() {
 
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center space-x-2 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4 text-primary border-primary rounded focus:ring-primary" autoComplete="off" />
+                <input
+                 type="checkbox"
+                 checked={rememberMe}
+                 onChange={(e) => setRememberMe(e.target.checked)}
+                 className="w-4 h-4 text-primary border-primary rounded focus:ring-primary" autoComplete="off" />
                 <span className="text-gray-600">Remember me</span>
               </label>
               <Link href="/forgot-password" className="text-primary-500 hover:text-secondary font-medium">

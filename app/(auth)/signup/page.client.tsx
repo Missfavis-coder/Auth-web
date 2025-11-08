@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import Separator from "@/components/auth/separator";
 import OAuthButtons from "@/components/auth/oauth-buttons";
 import Image from "next/image";
+//import api from "@/lib/api";
+import { apiClient } from "@/lib/api";
 
 type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 
@@ -72,10 +74,25 @@ export default function SignupPage() {
         return;
       }
 
-      toastS("Account created successfully!");
+      const res = await apiClient.post("/auth/register", {
+        firstName: payload.firstName.trim(),
+        lastName: payload.lastName.trim(),
+        email: payload.email.trim(),
+        password: payload.password,
+      }) as any;
+
+      toastS(res.message ||  "Registration successful! Please check your email to verify your account");
       router.replace("/signin");
+
     } catch (err: any) {
-      toastE(err.message || "An error occurred during sign up.");
+      const msg =  err.response?.data?.message || err.message  || "Check your internet connection and try again."
+
+      if(msg === "Email already registered"){
+        toastE("This email is already in use. Please sign in instead")
+      }else{
+        toastE(msg)
+      }
+
     } finally {
       setIsLoading(false);
     }
@@ -203,7 +220,7 @@ export default function SignupPage() {
                   Terms of Service
                 </Link>
                 {" "}and{" "}
-                <Link href="/privacy" className="text-blue-600 hover:text-blue-700 font-medium">
+                <Link href="https://tekcify.com/privacy" className="text-blue-600 hover:text-blue-700 font-medium">
                   Privacy Policy
                 </Link>
               </span>
